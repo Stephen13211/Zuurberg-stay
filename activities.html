@@ -14,6 +14,33 @@
  .mobile-menu>a:not(.btn){font-family:var(--serif);font-size:27px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--bone)}
  .mobile-menu .btn{align-self:flex-start;margin-top:20px}
 }
+/* Refined mobile booking CTA */
+@media(max-width:760px){
+ .mobile-menu>a.btn{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  width:min(100%,320px);
+  min-height:54px;
+  padding:15px 24px;
+  justify-content:center;
+  text-align:center;
+  white-space:normal;
+  border:1px solid rgba(248,245,240,.24);
+  border-radius:999px;
+  background:linear-gradient(135deg,#D27A50 0%,#B85F3B 100%);
+  box-shadow:0 12px 28px -14px rgba(200,109,68,.65),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+ }
+ .mobile-menu>a.btn:hover,.mobile-menu>a.btn:focus-visible{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 16px 32px -14px rgba(200,109,68,.75),inset 0 1px 0 rgba(255,255,255,.25);
+ }
+}
 </style></head><body><header id="nav"><a class="brand" href="index.html">ZUURBERG<small>MOUNTAIN VILLAGE · EST. 1861</small></a><nav class="nav-links"><a href="index.html">The Lodge</a><a href="rooms.html">Suites &amp; Cottages</a><a class="active" aria-current="page" href="activities.html">Safari &amp; Experiences</a><a href="contact.html">Location &amp; Contact</a><a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Book Now</a></nav><button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></header>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
 <a href="index.html">The Lodge</a><a href="rooms.html">Suites &amp; Cottages</a><a class="active" aria-current="page" href="activities.html">Safari &amp; Experiences</a><a href="contact.html">Location &amp; Contact</a><a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Book Now</a>
