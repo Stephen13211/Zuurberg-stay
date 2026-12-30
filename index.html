@@ -1,22 +1,599 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Discover Zuurberg Mountain Village, a historic mountain retreat overlooking Addo Elephant National Park in the Eastern Cape, South Africa.">
-<title>Zuurberg Stay | Zuurberg Mountain Village</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zuurberg Mountain Village | 4-Star Safari Lodge on the Zuurberg Pass, Addo</title>
+<meta name="description" content="Zuurberg Mountain Village is a 162 year old haven of historical delight high up on the Zuurberg Pass in malaria-free Addo. 4-star luxury accommodation with breath-taking views of the Addo Elephant National Park." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23181411'/%3E%3Ccircle cx='33' cy='15' r='4' fill='%23C86D44'/%3E%3Cpath d='M8 34L19 18l6 8 4-5 7 13H8z' fill='%23C19A6B'/%3E%3Cpath d='M8 38h32' stroke='%23F8F5F0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-:root{--forest:#193c32;--deep:#102b24;--gold:#c5a56a;--cream:#f6f3eb;--ink:#25312b;--muted:#68746d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.top{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--deep);color:#fff}.brand{font:600 24px 'Playfair Display';letter-spacing:.3px}.brand span{display:block;font:10px 'DM Sans';letter-spacing:3px;color:var(--gold);text-transform:uppercase}.nav{display:flex;gap:28px;align-items:center;font-size:13px}.nav a:hover{color:var(--gold)}.cta{background:var(--gold);color:#172a22;padding:13px 20px;font-weight:700}.hero{min-height:78vh;display:flex;align-items:end;padding:8% 10%;color:white;background:linear-gradient(90deg,rgba(8,24,19,.72),rgba(8,24,19,.12)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover}.hero-inner{max-width:700px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:500 clamp(48px,7vw,86px)/1.02 'Playfair Display';margin:18px 0}.hero p{font-size:17px;line-height:1.8;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.outline{border:1px solid #fff;padding:13px 20px}.section{padding:90px 10%;}.intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.intro h2,.heading{font:500 clamp(34px,4vw,52px)/1.15 'Playfair Display';margin:12px 0 20px}.copy{line-height:1.9;color:var(--muted)}.photo{width:100%;height:440px;object-fit:cover}.features{background:var(--forest);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.feature{padding:12px 4px}.feature strong{display:block;font:25px 'Playfair Display';margin-bottom:12px}.feature p{color:#d3ded7;line-height:1.7}.band{background:#e9e4d8;text-align:center;padding:80px 10%}.band p{max-width:650px;margin:0 auto 25px;line-height:1.8;color:var(--muted)}footer{background:var(--deep);color:#e7eee9;padding:40px 10%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.small{color:#b8c7bd}@media(max-width:760px){.top{height:auto;padding:20px 6%;align-items:flex-start;gap:18px;flex-direction:column}.nav{gap:15px;flex-wrap:wrap}.hero{min-height:70vh;padding:16% 7%}.section{padding:65px 7%}.intro{grid-template-columns:1fr;gap:30px}.features{grid-template-columns:1fr}.photo{height:300px}}
+:root{--bark:#181411;--bark-deep:#110E0C;--bark-2:#221C18;--bone:#F8F5F0;--bone-2:#EFEBE2;--ink:#241D18;--mut-d:#A89F91;--mut-l:#6E6458;--clay:#C86D44;--clay-h:#D87A4F;--gold:#C19A6B;--olive:#555D42;--line-d:rgba(248,245,240,.13);--line-l:rgba(36,29,24,.13);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bark);color:var(--bone);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--clay);color:#fff}
+.container{width:min(1240px,92%);margin:0 auto}
+.grain{position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:clamp(21px,2.4vw,27px);line-height:1.25}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--mut-d);max-width:56ch}
+section{position:relative}
+.pad{padding:clamp(88px,11vw,150px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 32px;border-radius:999px;background:var(--clay);color:#fff;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,box-shadow .35s;box-shadow:0 10px 30px -12px rgba(200,109,68,.55);cursor:pointer;border:none}
+.btn:hover{background:var(--clay-h);transform:translateY(-3px);box-shadow:0 18px 38px -14px rgba(200,109,68,.7)}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid rgba(248,245,240,.35);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.btn.dark{background:var(--ink);color:var(--bone);box-shadow:0 10px 30px -14px rgba(24,20,17,.6)}
+.btn.dark:hover{background:#3a322b}
+/* ---------- nav ---------- */
+#nav{position:fixed;inset:0 0 auto 0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:22px min(4vw,56px);transition:background .45s,padding .45s,box-shadow .45s}
+#nav.scrolled{background:rgba(17,14,12,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:13px min(4vw,56px);box-shadow:0 1px 0 var(--line-d)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand svg{width:38px;height:38px;flex:none}
+.brand-t{font-family:var(--serif);font-size:19px;letter-spacing:.16em;line-height:1.1;color:var(--bone)}
+.brand-s{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--gold);font-weight:600;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:rgba(248,245,240,.82);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-book{margin-left:8px}
+.burger{display:none;z-index:1200;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:var(--bone);margin:6px 0;transition:transform .4s,opacity .4s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:900;background:rgba(17,14,12,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;padding:0 9vw;opacity:0;pointer-events:none;transition:opacity .45s}
+.mmenu.open{opacity:1;pointer-events:auto}
+.mmenu a{font-family:var(--serif);font-size:clamp(34px,9vw,52px);color:var(--bone);padding:14px 0;border-bottom:1px solid var(--line-d);display:flex;justify-content:space-between;align-items:baseline}
+.mmenu a small{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.mmenu .mbook{margin-top:38px}
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 9s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,14,12,.62) 0%,rgba(17,14,12,.28) 42%,rgba(17,14,12,.9) 100%)}
+.hero-inner{width:min(1240px,92%);margin:0 auto;padding:0 0 clamp(96px,13vh,150px);position:relative}
+.hero .eyebrow{margin-bottom:26px}
+.hero h1{font-size:clamp(44px,7.2vw,104px);font-weight:400;line-height:1.02;max-width:12ch;color:var(--bone)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.js .line-inner{display:block;transform:translateY(112%)}
+.hero-sub{margin-top:26px;max-width:58ch;color:rgba(248,245,240,.85);font-size:clamp(15px,1.5vw,17.5px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.js .hero-fade{opacity:0}
+.scroll-cue{position:absolute;right:0;bottom:clamp(96px,13vh,150px);display:none}
+@media(min-width:980px){.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:14px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(248,245,240,.6)}.scroll-cue::after{content:"";width:1px;height:64px;background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- marquee ---------- */
+.marquee{background:var(--bark-2);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:19px 0}
+.mq-track{display:flex;width:max-content;animation:mq 55s linear infinite;will-change:transform}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;flex:none}
+.mq-group span{font-family:var(--serif);font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap;display:inline-flex;align-items:center;gap:26px;padding-right:26px}
+.mq-group span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--clay)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- split / frames ---------- */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.split.flip .s-media{order:2}
+.s-media{position:relative}
+.frame{position:relative;overflow:hidden;border-radius:10px}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 10%,transparent 55%,rgba(17,14,12,.38));pointer-events:none}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.frame:hover img{transform:scale(1.045)}
+.frame.offset{margin-bottom:0}
+.tagline{position:absolute;z-index:2;right:-14px;bottom:34px;background:var(--bark);border:1px solid var(--line-d);border-radius:10px;padding:20px 26px;max-width:270px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.tagline b{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold);display:block;line-height:1}
+.tagline span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d)}
+.light .tagline{background:#fff;border-color:var(--line-l);box-shadow:0 30px 60px -26px rgba(36,29,24,.35)}
+.light .tagline span{color:var(--mut-l)}
+/* light sections */
+.light{background:var(--bone);color:var(--ink)}
+.light .lead{color:var(--mut-l)}
+.light .eyebrow{color:#A2622F}.light .eyebrow::before{background:#A2622F}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);border-radius:12px;overflow:hidden;margin-top:56px}
+.stats>div{background:var(--bone);padding:30px 26px}
+.stats b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3vw,44px);color:var(--ink);display:block;line-height:1}
+.stats span{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut-l);display:block;margin-top:10px}
+/* ---------- heritage timeline ---------- */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:12px;overflow:hidden;margin-top:60px}
+.tl>div{background:var(--bark-2);padding:34px 26px;transition:background .5s}
+.tl>div:hover{background:#2A231D}
+.tl b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--gold);display:block}
+.tl i{font-style:normal;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);display:block;margin:8px 0 14px}
+.tl p{font-size:13.5px;color:var(--mut-d);line-height:1.65}
+/* ---------- room features ---------- */
+.rf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:center}
+.rf+.rf{margin-top:clamp(80px,10vw,130px)}
+.rf .frame{aspect-ratio:16/11}
+.rf .frame.tall{aspect-ratio:4/4.6}
+.rf-sub{display:flex;gap:16px;margin-top:26px}
+.rf-sub .frame{aspect-ratio:4/3;flex:1;border-radius:8px}
+.rf-meta{display:flex;gap:26px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line-l);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-l)}
+.rf-meta b{color:var(--ink);font-weight:600}
+.checks{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.checks li{font-size:14px;color:var(--mut-l);display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--clay);transform:translateY(-2px)}
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:60px}
+.bcard{position:relative;border-radius:12px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line-d)}
+.bcard img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.bcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(185deg,rgba(17,14,12,.05) 30%,rgba(17,14,12,.88) 100%);transition:background .6s}
+.bcard:hover img{transform:scale(1.06)}
+.bcard:hover::after{background:linear-gradient(185deg,rgba(17,14,12,.2) 20%,rgba(17,14,12,.82) 100%)}
+.bcard .bc-in{padding:30px;width:100%}
+.bcard h3{color:var(--bone)}
+.bcard p{font-size:13.5px;color:rgba(248,245,240,.75);margin-top:8px;max-width:44ch}
+.bc-price{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(193,154,107,.45);border-radius:999px;padding:8px 16px;background:rgba(17,14,12,.35);backdrop-filter:blur(6px)}
+.b-solid{background:linear-gradient(160deg,#2A231D,#1B1613);align-items:center}
+.bcard.b-wide{grid-column:span 12;min-height:230px;flex-direction:row;align-items:center}
+.b-wide .bc-in{display:flex;flex-wrap:wrap;align-items:center;gap:26px 40px;justify-content:space-between}
+.b-wide .big{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);color:var(--gold);line-height:1.15;flex:1 1 320px}
+.b-wide p{flex:1 1 380px;max-width:52ch}
+.b-a{grid-column:span 7;min-height:420px}.b-b{grid-column:span 5;min-height:420px}
+.b-c{grid-column:span 4}.b-d{grid-column:span 4}.b-e{grid-column:span 4}
+/* ---------- facilities rows ---------- */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,84px);align-items:center;padding:clamp(44px,5vw,64px) 0;border-top:1px solid var(--line-l)}
+.frow:last-of-type{border-bottom:1px solid var(--line-l)}
+.frow .frame{aspect-ratio:16/10}
+.frow:nth-child(even) .f-media{order:2}
+.f-num{font-family:var(--serif);font-size:15px;color:#A2622F;letter-spacing:.28em}
+.frow h3{margin:14px 0 14px}
+/* ---------- weddings ---------- */
+.wed{position:relative;overflow:hidden;isolation:isolate}
+.wed .w-bg{position:absolute;inset:0;z-index:-2}
+.wed .w-bg img{width:100%;height:100%;object-fit:cover}
+.wed .w-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,14,12,.94) 8%,rgba(17,14,12,.72) 55%,rgba(17,14,12,.3))}
+.wed .w-card{max-width:600px}
+.wed ul{margin-top:26px;border-top:1px solid var(--line-d)}
+.wed ul li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-d);font-size:14.5px;color:rgba(248,245,240,.85)}
+.wed ul li::before{content:"—";color:var(--gold)}
+/* ---------- accolades ---------- */
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.award{background:#fff;border:1px solid var(--line-l);border-radius:12px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:190px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.award:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(36,29,24,.28)}
+.award img{max-height:84px;width:auto;max-width:100%;object-fit:contain}
+.award span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut-l)}
+/* ---------- cta band ---------- */
+.cta-band{background:linear-gradient(120deg,#B85F38,#C86D44 55%,#D0854F);color:#fff;text-align:center}
+.cta-band h2{color:#fff;max-width:22ch;margin:18px auto 14px}
+.cta-band p{color:rgba(255,255,255,.85);max-width:52ch;margin:0 auto}
+.cta-band .btn{background:var(--bark);color:var(--bone);box-shadow:0 16px 34px -14px rgba(17,14,12,.6)}
+.cta-band .btn:hover{background:#000}
+.cta-band .ghost{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}
+.cta-band .ghost:hover{border-color:#fff;color:#fff}
+/* ---------- footer ---------- */
+footer{background:var(--bark-deep);padding:clamp(70px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px}
+.f-brand p{font-size:13.5px;color:var(--mut-d);margin-top:18px;max-width:34ch}
+footer h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:22px;font-family:var(--sans)}
+footer li{margin-bottom:12px}
+footer a,footer li span{font-size:14px;color:rgba(248,245,240,.78);transition:color .3s}
+footer a:hover{color:var(--gold)}
+.f-bottom{margin-top:64px;padding-top:26px;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:12px;color:rgba(248,245,240,.45)}
+.f-bottom a{color:var(--gold)}
+/* ---------- reveal gating ---------- */
+.js .reveal{opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .js .reveal,.js .hero-fade{opacity:1!important}
+  .js .line-inner{transform:none!important}
+  .hero-bg img{animation:none}
+  .mq-track{animation:none}
+  html{scroll-behavior:auto}
+}
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .nav-links{display:none}.burger{display:block}
+  .split,.rf,.frow{grid-template-columns:1fr}
+  .split.flip .s-media,.frow:nth-child(even) .f-media,.rf .f-media{order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:1fr 1fr}
+  .b-a,.b-b{grid-column:span 12;min-height:340px}
+  .b-c,.b-d,.b-e{grid-column:span 12;min-height:280px}
+  .awards{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .tagline{right:16px}
+  .scroll-cue{display:none!important}
+}
+@media(max-width:600px){
+  .tl{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  .rf-sub{flex-direction:column}
+  .f-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:clamp(40px,11.5vw,54px)}
+}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html">Zuurberg Stay<span>Mountain Village · Eastern Cape</span></a><nav class="nav"><a href="index.html">Home</a><a href="rooms.html">Stay</a><a href="activities.html">Explore</a><a href="contact.html">Contact</a><a class="cta" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Book your stay</a></nav></header>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+<div class="grain"></div>
+
+<header id="nav" data-testid="site-nav">
+  <a class="brand" href="index.html" data-testid="nav-link-home" aria-label="Zuurberg Mountain Village — Home">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#C19A6B" stroke-width="1.2" stroke-opacity=".45"/><path d="M12 33L21 19L27 27L31 21L36 33H12Z" fill="#C19A6B" fill-opacity=".22" stroke="#C19A6B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="15" r="3.5" fill="#C86D44"/><path d="M10 34h28" stroke="#F8F5F0" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="brand-t">ZUURBERG<span class="brand-s">MOUNTAIN VILLAGE · EST. 1861</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a class="active" href="index.html" data-testid="nav-link-home">The Lodge</a>
+    <a href="rooms.html" data-testid="nav-link-rooms">Suites &amp; Cottages</a>
+    <a href="activities.html" data-testid="nav-link-activities">Safari &amp; Experiences</a>
+    <a href="contact.html" data-testid="nav-link-contact">Location &amp; Contact</a>
+    <a class="btn nav-book" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener" data-testid="header-book-button">Book Now</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" data-testid="mobile-menu-toggle"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mmenu" id="mmenu" data-testid="mobile-menu">
+  <a href="index.html" data-testid="mobile-link-home">The Lodge <small>01</small></a>
+  <a href="rooms.html" data-testid="mobile-link-rooms">Suites &amp; Cottages <small>02</small></a>
+  <a href="activities.html" data-testid="mobile-link-activities">Safari &amp; Experiences <small>03</small></a>
+  <a href="contact.html" data-testid="mobile-link-contact">Location &amp; Contact <small>04</small></a>
+  <a class="btn mbook" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener" data-testid="mobile-book-button">Check Availability &amp; Book</a>
+</div>
+
 <main>
-<section class="hero"><div class="hero-inner"><div class="eyebrow">A mountain escape above Addo</div><h1>Find your place in the wild.</h1><p>Slow down, breathe in the mountain air and experience the Eastern Cape from the historic setting of Zuurberg Mountain Village.</p><div class="actions"><a class="cta" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Check availability</a><a class="outline" href="rooms.html">Discover the stay</a></div></div></section>
-<section class="section intro"><div><div class="eyebrow">Welcome to Zuurberg</div><h2>A little higher. A little quieter. A world away.</h2><p class="copy">Set in the Zuurberg mountains near Addo Elephant National Park, Zuurberg Mountain Village offers a peaceful base for discovering the landscapes, wildlife and warm hospitality of South Africa’s Eastern Cape. Make time for the views, enjoy the fresh air and let the pace of the mountains take over.</p><a class="cta" href="activities.html">Explore the area</a></div><img class="photo" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Mountain landscape at sunset"></section>
-<section class="section features"><div class="feature"><strong>Mountain setting</strong><p>Enjoy open skies, scenic views and the calm of the Zuurberg landscape.</p></div><div class="feature"><strong>Close to Addo</strong><p>Use the village as a base for exploring the renowned Addo region and its wildlife.</p></div><div class="feature"><strong>Make it your escape</strong><p>Whether it is a quiet break or an adventure-filled visit, plan a stay at your own pace.</p></div></section>
-<section class="band"><div class="eyebrow">Your Eastern Cape getaway</div><h2 class="heading">Ready to experience Zuurberg?</h2><p>Explore accommodation, discover things to do nearby and check dates directly through our booking partner.</p><a class="cta" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Book online</a></section>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-testid="hero-section">
+    <div class="hero-bg"><img src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/DJI_0049-2048x1536.jpg" alt="Aerial view of Zuurberg Mountain Village high on the Zuurberg Pass above the Addo Elephant National Park" fetchpriority="high" /></div>
+    <div class="hero-inner">
+      <span class="eyebrow hero-fade">Est. 1861 · Zuurberg Pass · Malaria-Free Addo</span>
+      <h1 data-testid="hero-heading">
+        <span class="line"><span class="line-inner">A Haven of</span></span>
+        <span class="line"><span class="line-inner">Historical <em>Delight</em></span></span>
+      </h1>
+      <p class="hero-sub hero-fade">Four-star luxury accommodation in Addo, Eastern Cape, South Africa — an exclusive mountain-top hotel set in 160 hectares of indigenous vegetation with breath-taking views of the famous Addo Elephant National Park. A mere one hour’s drive from Port Elizabeth.</p>
+      <div class="hero-cta hero-fade">
+        <a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener" data-testid="hero-book-button">Check Availability &amp; Book</a>
+        <a class="btn ghost" href="rooms.html" data-testid="hero-explore-button">Explore the Lodge</a>
+      </div>
+    </div>
+    <div class="scroll-cue hero-fade">Scroll</div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true" data-testid="editorial-marquee">
+    <div class="mq-track">
+      <div class="mq-group">
+        <span>Est. 1861</span><span>Malaria-Free Addo</span><span>160 Hectares of Fynbos</span><span>Overlooking Addo Elephant National Park</span><span>Home of the Big 5</span><span>Edwardian Cottages &amp; Historic Manor</span><span>The Legendary Sunday Carvery</span>
+      </div>
+      <div class="mq-group">
+        <span>Est. 1861</span><span>Malaria-Free Addo</span><span>160 Hectares of Fynbos</span><span>Overlooking Addo Elephant National Park</span><span>Home of the Big 5</span><span>Edwardian Cottages &amp; Historic Manor</span><span>The Legendary Sunday Carvery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WELCOME ============ -->
+  <section class="light pad" data-testid="welcome-section">
+    <div class="container">
+      <div class="split">
+        <div class="s-media reveal">
+          <div class="frame offset" style="aspect-ratio:4/4.7"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/DSC7852-2048x1365.jpg" alt="Expansive view across the Zuurberg mountains and the Greater Addo wilderness" /></div>
+          <div class="tagline" data-testid="welcome-tagline"><b>162</b><span>Years of mountain hospitality</span></div>
+        </div>
+        <div class="s-copy">
+          <span class="eyebrow reveal">Welcome to Zuurberg Mountain Village</span>
+          <h2 class="reveal" style="margin:22px 0 26px">High on the Zuurberg Pass, <em style="color:#A2622F">time stands still</em></h2>
+          <p class="lead reveal">Zuurberg Mountain Village is a 162 year old haven of historical delight situated high up on the Zuurberg Pass in malaria-free Addo. We are an exclusive mountain-top hotel set in 160 hectares of indigenous vegetation with breath-taking views of the famous Addo Elephant National Park. A mere one hour’s drive from Port Elizabeth, we offer our guests nature, wildlife and tranquillity in the most majestic African setting.</p>
+          <div class="stats reveal" data-testid="welcome-stats">
+            <div><b>1861</b><span>Established on the pass</span></div>
+            <div><b>160&nbsp;ha</b><span>Indigenous vegetation</span></div>
+            <div><b>1&nbsp;hr</b><span>From Port Elizabeth</span></div>
+            <div><b>Big&nbsp;7</b><span>Addo Elephant Park</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HERITAGE ============ -->
+  <section class="pad" style="background:var(--bark)" data-testid="heritage-section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow reveal">Our Heritage · 1861 — Present</span>
+          <h2 class="reveal" style="margin:22px 0 26px;color:var(--bone)">One of South Africa’s oldest operating hotels</h2>
+          <p class="lead reveal">Established in 1861 by John and Elizabeth Matthews on a portion of the Doorn Nek farm, the Village began as a stagecoach post serving travellers navigating the new mountain pass. In the late 19th century, doctors in Port Elizabeth would “prescribe” a stay at the Zuurberg, believing the mountain air to be curative. After the original structure was destroyed by fire around the time of the Anglo-Boer War, it rose again as the “grand lady” seen today.</p>
+          <p class="lead reveal" style="margin-top:18px">Guests once took the train to Coerney Station in the valley, from where the hotel sent a horse-drawn carriage — and later a vintage car — down the pass to collect them. Today the Manor still retains the architectural charm of the Victorian era, while Woodifields Bar, with its counter hand-crafted by the 1820 Settlers, remains one of the few genuine English-style pubs in the country.</p>
+        </div>
+        <div class="s-media reveal">
+          <div class="frame" style="aspect-ratio:4/4.9"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/IMG_0488-2048x1536.jpg" alt="The Zuurberg Manor, the original 1861 wing of the hotel" /></div>
+          <div class="tagline"><b>1861</b><span>The Manor — the original wing</span></div>
+        </div>
+      </div>
+      <div class="tl reveal" data-testid="heritage-timeline">
+        <div><b>1850s</b><i>The Pass</i><p>Begun in 1849 by Henry Fancourt White with 250 convicts and completed by Matthew Woodifield, the Zuurberg Pass follows an ancient elephant migration route the Khoi called the “Elephants’ Pass”.</p></div>
+        <div><b>1861</b><i>The Inn</i><p>John and Elizabeth Matthews establish the hotel on the Doorn Nek farm — a stagecoach lifeline between the coast and the Karoo.</p></div>
+        <div><b>1890s</b><i>The Sanatorium</i><p>Marketed as a health retreat, the mountain air is “prescribed” by Port Elizabeth doctors for respiratory ailments.</p></div>
+        <div><b>1901</b><i>The Fire</i><p>The original structure is largely destroyed by fire around the Anglo-Boer War and rebuilt into the grand lady seen today.</p></div>
+        <div><b>Today</b><i>The Village</i><p>A luxury mountain retreat on the edge of the Addo Elephant National Park — old-world atmosphere with Edwardian cottages and classic indigenous wooden furniture.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAY ============ -->
+  <section class="light pad" data-testid="stay-section">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(44px,6vw,70px)">
+        <div>
+          <span class="eyebrow reveal">Accommodation</span>
+          <h2 class="reveal" style="margin-top:20px">Two sanctuaries, <em>one mountain</em></h2>
+        </div>
+        <a class="btn dark reveal" href="rooms.html" data-testid="stay-view-rooms-button">View All Suites &amp; Cottages</a>
+      </div>
+
+      <div class="rf" data-testid="manor-feature">
+        <div class="f-media reveal">
+          <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/IMG_0488-2048x1536.jpg" alt="Manor family suite interior at Zuurberg Mountain Village" /></div>
+          <div class="rf-sub">
+            <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/zuurberg-manor/Manor-Roomtype-8.jpg" alt="Manor suite bedroom detail" /></div>
+            <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/zuurberg-manor/Manor-Roomtype-14.jpg" alt="Manor suite sitting area" /></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">The Historic Wing · 4 Spacious Family Rooms</span>
+          <h3 style="margin:18px 0 14px;font-size:clamp(26px,3vw,36px)">The Zuurberg Manor — Family Suites</h3>
+          <p class="lead" style="font-size:15.5px">The Manor is the original part of the hotel, dating back to 1861. The rooms offer guests the comfort and space to relax and unwind, situated near the lounge, spa, dining areas and swimming pool.</p>
+          <ul class="checks">
+            <li>Double or twin beds</li>
+            <li>Full bathroom — shower, bath &amp; free toiletries</li>
+            <li>Wardrobe, desk &amp; sitting area</li>
+            <li>Mini-bar with drinks, tea &amp; coffee maker</li>
+            <li>Private patio with Zuurberg mountain views</li>
+            <li>Towels &amp; hair dryer provided</li>
+          </ul>
+          <div class="rf-meta"><span>From <b>R1&nbsp;530</b> pp sharing · B&amp;B</span><a href="rooms.html" data-testid="manor-rooms-link" style="color:#A2622F;text-decoration:underline">Rates &amp; details →</a></div>
+        </div>
+      </div>
+
+      <div class="rf" data-testid="village-feature">
+        <div class="f-media reveal">
+          <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/DSC6540-2048x1369.jpg" alt="Edwardian Village cottage exterior at Zuurberg Mountain Village" /></div>
+          <div class="rf-sub">
+            <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/zuurberg-village/Village-Roomtype-3.jpg" alt="Village cottage interior" /></div>
+            <div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/zuurberg-village/Outside-Village-Roomtype-9.jpg" alt="Village cottage patio" /></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Edwardian Cottages · Sunrise &amp; Sunset Patios</span>
+          <h3 style="margin:18px 0 14px;font-size:clamp(26px,3vw,36px)">The Zuurberg Village — Cottages</h3>
+          <p class="lead" style="font-size:15.5px">The more discerning guests can treat themselves to one of our Edwardian Village Cottages. The cottages are arranged so that guests can enjoy both the spectacular mountain and valley views.</p>
+          <ul class="checks">
+            <li>Private entrance · double or twin beds</li>
+            <li>Two patios — east &amp; west — for magical sunrises and sunsets</li>
+            <li>Blackwood floors &amp; sitting area</li>
+            <li>Freestanding bath, indoor &amp; outdoor showers</li>
+            <li>Mini-bar, tea &amp; coffee maker</li>
+            <li>Climate control — heating &amp; cooling</li>
+          </ul>
+          <div class="rf-meta"><span>From <b>R1&nbsp;225</b> pp sharing · B&amp;B</span><a href="rooms.html" data-testid="village-rooms-link" style="color:#A2622F;text-decoration:underline">Rates &amp; details →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCES BENTO ============ -->
+  <section class="pad" style="background:var(--bark)" data-testid="experiences-section">
+    <div class="container">
+      <span class="eyebrow reveal">Safari &amp; Experiences</span>
+      <h2 class="reveal" style="margin:20px 0 10px;color:var(--bone)">The wild heart of <em style="color:var(--gold)">Greater Addo</em></h2>
+      <p class="lead reveal">Game drives, elephant encounters, mountain trails and a garden spa — all from your door on the summit.</p>
+      <div class="bento">
+        <a class="bcard b-a reveal" href="activities.html" data-testid="bento-full-day-drive">
+          <img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/wildlife-and-activities/Game-Drives2.jpg" alt="Open game viewer on drive in Addo Elephant National Park" />
+          <div class="bc-in"><h3>Addo Elephant Park Full-Day Game Drive</h3><p>Departs 08h00 by open game viewer — entry fees, guide, drinks and a BBQ lunch with three meats, salads, rooster brood and cheese board. Returns 17h00–18h00.</p><span class="bc-price">R2 800 per adult</span></div>
+        </a>
+        <a class="bcard b-b reveal" href="activities.html" data-testid="bento-elephant-encounters">
+          <img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/wildlife-and-activities/IMG_9297.jpg" alt="Elephant encounter experience near Addo" />
+          <div class="bc-in"><h3>Elephant Encounters</h3><p>Two hours of elephant walk, interaction and feeding — riding is no longer permitted.</p><span class="bc-price">R990 per adult</span></div>
+        </a>
+        <a class="bcard b-c reveal" href="activities.html" data-testid="bento-half-day-drive">
+          <img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/wildlife-and-activities/Game-Drives-6.jpg" alt="Half day game drive through Addo" />
+          <div class="bc-in"><h3>Half-Day Game Drives</h3><p>Morning at 06h30 with picnic breakfast, or afternoon at 13h30 with snacks.</p><span class="bc-price">R1 650 per adult</span></div>
+        </a>
+        <a class="bcard b-d reveal" href="activities.html" data-testid="bento-hiking">
+          <img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/wildlife-and-activities/Hiking.jpg" alt="Hiking trail through fynbos in the Zuurberg mountains" />
+          <div class="bc-in"><h3>Porcupine Hiking Trail</h3><p>4.5 km up into the Zuurberg mountains where fynbos and proteas dominate.</p><span class="bc-price">R200 per adult</span></div>
+        </a>
+        <a class="bcard b-e reveal" href="activities.html" data-testid="bento-horse-trails">
+          <img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/wildlife-and-activities/Horse2.jpg" alt="Horse trail through the Zuurberg foothills" />
+          <div class="bc-in"><h3>Horse Trails</h3><p>Ride out from the hotel across the mountain slopes and valley paths.</p><span class="bc-price">Enquire at reception</span></div>
+        </a>
+        <div class="bcard b-solid b-wide reveal" data-testid="bento-spa">
+          <div class="bc-in"><span class="big">Zuurberg Garden Spa &amp; Wellness</span><p style="margin-top:0">Hydrotherapy, sauna, jet-bath therapies, massages, manicures, pedicures and facials.</p><span class="bc-price" data-testid="spa-booking-button">View the Spa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACILITIES ============ -->
+  <section class="light pad" data-testid="facilities-section">
+    <div class="container">
+      <span class="eyebrow reveal">The Hotel</span>
+      <h2 class="reveal" style="margin:20px 0 14px">Rooms of the <em>grand lady</em></h2>
+      <p class="lead reveal">Gracious, high-ceilinged and warmed by open fires — the communal heart of the Village has barely changed in a century, and that is exactly the point.</p>
+      <div style="margin-top:clamp(40px,5vw,60px)">
+        <div class="frow reveal">
+          <div class="f-media"><div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/lounge-and-bar/Lounge1.jpg" alt="The Lounge with its immense stone fireplace" /></div></div>
+          <div><span class="f-num">01 — THE LOUNGE</span><h3>A fireplace the size of a wall</h3><p class="lead" style="font-size:15px">A gracious, high-ceilinged room dominated by an immense stone fireplace with classic indigenous wooden furniture typical of the period. Aperitifs can be enjoyed around a log fire on cool winter evenings.</p></div>
+        </div>
+        <div class="frow reveal">
+          <div class="f-media"><div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/restaurant/Restaurant.jpg" alt="The Cycad, the hotel's main dining area" /></div></div>
+          <div><span class="f-num">02 — THE CYCAD</span><h3>Dining by firelight &amp; poolside</h3><p class="lead" style="font-size:15px">The hotel’s main dining area is enhanced by several features — the counter hand-crafted by the 1820 Settlers, fireplaces and French doors leading to the pool, where alfresco dining may be enjoyed on balmy summer nights.</p></div>
+        </div>
+        <div class="frow reveal">
+          <div class="f-media"><div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/lounge-and-bar/IMG_8187.jpg" alt="Woodifields Bar, a genuine English pub" /></div></div>
+          <div><span class="f-num">03 — WOODIFIELDS BAR</span><h3>Named after the engineer of the pass</h3><p class="lead" style="font-size:15px">One of the few remaining genuine English pubs in the country, where refreshments can be enjoyed in a relaxing atmosphere — its counter hand-crafted by the 1820 Settlers.</p></div>
+        </div>
+        <div class="frow reveal">
+          <div class="f-media"><div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/pool/IMG_9890.jpg" alt="The swimming pool at Zuurberg Mountain Village" /></div></div>
+          <div><span class="f-num">04 — LEISURE</span><h3>Days at mountain pace</h3><p class="lead" style="font-size:15px">Hotel leisure facilities include a swimming pool, tennis courts, kiddie’s playground area, pool table, game drives, hiking trails, bird watching and horse trails.</p></div>
+        </div>
+        <div class="frow reveal">
+          <div class="f-media"><div class="frame"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/gallery/restaurant/Restaurant-2.jpg" alt="The restaurant set for dinner" /></div></div>
+          <div><span class="f-num">05 — MEALS</span><h3>The legendary Sunday Carvery</h3><p class="lead" style="font-size:15px">Guests can expect a leisurely country breakfast, a terrace menu for light snacks during the day, and a classic five-course Carvery or Table d’hôte dinner. The Traditional Sunday Carvery is legendary — guests still travel from afar to celebrate this gourmet experience.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEDDINGS ============ -->
+  <section class="wed pad" data-testid="weddings-section">
+    <div class="w-bg"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2023/11/couple-4615557_1280.jpg" alt="A couple watching the sunset over the Zuurberg mountains" /></div>
+    <div class="container">
+      <div class="w-card">
+        <span class="eyebrow reveal">Weddings &amp; Celebrations</span>
+        <h2 class="reveal" style="margin:20px 0 18px;color:var(--bone)">Your dream day, a weekend celebration</h2>
+        <p class="lead reveal">We will be delighted and honoured to make your dream wedding day a reality, with the facilities to make your “Day” a weekend celebration — extensive manicured gardens, wellness spa, restaurant, bar, swimming pool, tennis courts and hiking trails, plus game drives and horse trails.</p>
+        <ul class="reveal" data-testid="wedding-inclusions">
+          <li>Exclusive use of the Hotel from 12h00 on your wedding day until 11h00 the following morning</li>
+          <li>Use of 30 Hotel Rooms for your guests</li>
+          <li>A Hotel Room for the Bride &amp; Groom</li>
+          <li>A Hotel Room for the Bride’s parents on the night of your wedding</li>
+          <li>Breakfast the following morning</li>
+        </ul>
+        <div style="margin-top:32px;display:flex;gap:16px;flex-wrap:wrap">
+          <a class="btn" href="contact.html" data-testid="wedding-enquiry-button">Enquire About Weddings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCOLADES ============ -->
+  <section class="light" style="padding:clamp(70px,8vw,110px) 0" data-testid="accolades-section">
+    <div class="container">
+      <div style="text-align:center;max-width:640px;margin:0 auto">
+        <span class="eyebrow reveal" style="justify-content:center">Accolades</span>
+        <h2 class="reveal" style="margin:20px 0 12px">Loved by travellers</h2>
+        <p class="lead reveal" style="margin:0 auto">Winner of the RoomsForAfrica Travellers Award for 2018.</p>
+      </div>
+      <div class="awards reveal" data-testid="awards-grid">
+        <div class="award"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2019/02/Logo1.jpg" alt="Accreditation logo 1" /><span>Accredited Establishment</span></div>
+        <div class="award"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2019/02/Logo3.jpg" alt="Accreditation logo 2" /><span>Accredited Establishment</span></div>
+        <div class="award"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2019/02/Logo4.jpg" alt="Accreditation logo 3" /><span>Accredited Establishment</span></div>
+        <div class="award"><img loading="lazy" src="https://zuurbergmountainvillage.co.za/wp-content/uploads/2019/11/Accolade-BODSA.png" alt="Budget Accommodation South Africa accolade" /><span>BODSA Accolade</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-band pad" data-testid="cta-section">
+    <div class="container">
+      <span class="eyebrow reveal" style="color:rgba(255,255,255,.9)">Reservations</span>
+      <h2 class="reveal">The mountain is calling</h2>
+      <p class="reveal">Enquire here for more information, or book directly through our secure NightsBridge reservation system.</p>
+      <div class="reveal" style="margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener" data-testid="footer-cta-book-button">Check Availability &amp; Book</a>
+        <a class="btn ghost" href="contact.html" data-testid="footer-cta-contact-button">Enquire Here</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div><strong class="brand">Zuurberg Stay</strong><p class="small">Zuurberg Mountain Village · Eastern Cape, South Africa</p></div><div><a href="rooms.html">Accommodation</a> · <a href="activities.html">Activities</a> · <a href="contact.html">Contact</a><p class="small">Bookings powered by NightsBridge.</p></div></footer>
-</body></html>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#C19A6B" stroke-width="1.2" stroke-opacity=".45"/><path d="M12 33L21 19L27 27L31 21L36 33H12Z" fill="#C19A6B" fill-opacity=".22" stroke="#C19A6B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="15" r="3.5" fill="#C86D44"/><path d="M10 34h28" stroke="#F8F5F0" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="brand-t">ZUURBERG<span class="brand-s">MOUNTAIN VILLAGE · EST. 1861</span></span>
+        </a>
+        <p>A 162 year old haven of historical delight high up on the Zuurberg Pass, in malaria-free Addo, Eastern Cape, South Africa.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">The Lodge</a></li>
+          <li><a href="rooms.html">Suites &amp; Cottages</a></li>
+          <li><a href="activities.html">Safari &amp; Experiences</a></li>
+          <li><a href="contact.html">Location &amp; Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reservations</h4>
+        <ul>
+          <li><a href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener" data-testid="footer-nightsbridge-link">Book via NightsBridge</a></li>
+          <li><a href="tel:+27422338300" data-testid="footer-phone-link">+27 (0)42 233 8300</a></li>
+          <li><a href="mailto:zuurberg@addo.co.za" data-testid="footer-email-link">zuurberg@addo.co.za</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find Us</h4>
+        <ul>
+          <li><span>Zuurberg Pass, Addo, 6105, Eastern Cape, South Africa</span></li>
+          <li><span>GPS: -33.351523, 25.743840</span></li>
+          <li><span>P.O. Box 12, Addo, 6105</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2025</span> Zuurberg Mountain Village. All rights reserved.</span>
+      <span>4-Star Luxury Accommodation in Addo, Eastern Cape · <a href="https://www.nightsbridge.co.za/bridge/book?bbid=16727" target="_blank" rel="noopener">Secure booking</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* mobile menu */
+var burger = document.getElementById('burger'), mmenu = document.getElementById('mmenu');
+burger.addEventListener('click', function(){
+  var open = mmenu.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mmenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mmenu.classList.remove('open'); burger.classList.remove('open'); document.body.style.overflow=''; }); });
+
+/* nav state */
+var nav = document.getElementById('nav');
+function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* smooth scroll + motion */
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lenis = null;
+if (window.Lenis && !reduced) {
+  lenis = new Lenis({ lerp: 0.09 });
+}
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  /* signature on-load moment: masked line-by-line hero reveal */
+  gsap.to('.hero .line-inner', { y: 0, duration: 1.3, ease: 'power4.out', stagger: 0.14, delay: 0.15 });
+  gsap.to('.hero-fade', { opacity: 1, duration: 1.1, ease: 'power2.out', stagger: 0.12, delay: 0.7 });
+  /* subtle hero parallax */
+  gsap.to('.hero-bg img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  /* scroll reveals */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.fromTo(el, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 87%', once: true } });
+  });
+} else {
+  document.querySelectorAll('.reveal, .hero-fade').forEach(function(el){ el.style.opacity = 1; });
+  document.querySelectorAll('.line-inner').forEach(function(el){ el.style.transform = 'none'; });
+}
+</script>
+</body>
+</html>
