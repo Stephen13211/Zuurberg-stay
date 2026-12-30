@@ -214,6 +214,36 @@ footer a:hover{color:var(--gold)}
   .stats{grid-template-columns:1fr 1fr}
   .hero h1{font-size:clamp(40px,11.5vw,54px)}
 }
+/* Refined mobile booking CTA: compact, premium and easy to read */
+@media(max-width:1020px){
+ .mmenu a.mbook{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  width:min(100%,320px);
+  min-height:54px;
+  padding:15px 24px;
+  margin-top:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  white-space:normal;
+  border:1px solid rgba(248,245,240,.24);
+  border-radius:999px;
+  background:linear-gradient(135deg,#D27A50 0%,#B85F3B 100%);
+  box-shadow:0 12px 28px -14px rgba(200,109,68,.65),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+ }
+ .mmenu a.mbook:hover,.mmenu a.mbook:focus-visible{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 16px 32px -14px rgba(200,109,68,.75),inset 0 1px 0 rgba(255,255,255,.25);
+ }
+}
 </style>
 </head>
 <body>
