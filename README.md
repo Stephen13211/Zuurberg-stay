@@ -1,20 +1,18 @@
-# Zuurberg Stay website
+# Zuurberg Mountain Village website
 
-A responsive static multi-page website for Zuurberg Mountain Village.
+A responsive four-page static website based on the supplied Emergent homepage design and extended to the rooms, experiences and contact pages.
 
 ## Pages
-- `index.html` — homepage and overview
-- `rooms.html` — accommodation information and booking
-- `activities.html` — Addo and Zuurberg area inspiration
-- `contact.html` — booking and enquiry guidance
+- `index.html` — lodge overview and homepage
+- `rooms.html` — Manor family suites, Edwardian Village Cottages and rates guidance
+- `activities.html` — Addo safari experiences, lodge facilities, Zuurberg trails and heritage
+- `contact.html` — contact details, map, directions and enquiry email
 
 ## Booking
-Online bookings link to NightsBridge: https://www.nightsbridge.co.za/bridge/book?bbid=16727
+All booking calls to action use the existing NightsBridge reservation link:
+https://www.nightsbridge.co.za/bridge/book?bbid=16727
 
-## Publish with GitHub Pages
-1. Open **Settings** in this repository.
-2. Select **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
+## Deployment
+The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml` to publish the root directory to GitHub Pages whenever changes are pushed to `main`.
 
-The site is static and does not collect or store personal information. Images are externally hosted. Confirm property-specific details, policies and contact information with the property before adding them.
+The enquiry form currently prepares an email using the visitor's email application; it does not store submissions in a website database. Images are externally hosted. Accommodation rates and activity prices are indicative and should be confirmed directly with the lodge before booking.
