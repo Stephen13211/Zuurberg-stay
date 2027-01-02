@@ -1,0 +1,101 @@
+name: Self-host Zuurberg website images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/mirror-zuurberg-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Download and localise official Zuurberg image assets
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import hashlib
+          import mimetypes
+          import pathlib
+          import re
+          import urllib.request
+
+          root = pathlib.Path(".")
+          pages = [root / name for name in ("index.html", "rooms.html", "activities.html", "contact.html")]
+          host_prefix = "https://zuurbergmountainvillage.co.za/"
+          image_pattern = re.compile(r'https://zuurbergmountainvillage\\.co\\.za/[^\\s\\"\\'<>)]*?\\.(?:jpe?g|png|webp|gif|svg)(?:\\?[^\\s\\"\\'<>)]*)?', re.I)
+          urls = set()
+          for page in pages:
+              if not page.exists():
+                  raise SystemExit(f"Missing expected page: {page}")
+              urls.update(image_pattern.findall(page.read_text(encoding="utf-8")))
+
+          if not urls:
+              raise SystemExit("No official Zuurberg image URLs found; refusing to make an empty asset commit.")
+
+          assets = root / "assets" / "images" / "zuurberg"
+          assets.mkdir(parents=True, exist_ok=True)
+          replacements = {}
+          for url in sorted(urls):
+              if not url.startswith(host_prefix):
+                  raise SystemExit(f"Refusing to download non-Zuurberg host: {url}")
+              basename = pathlib.PurePosixPath(urllib.request.urlparse(url).path).name
+              suffix = pathlib.Path(basename).suffix.lower() or ".jpg"
+              stem = re.sub(r"[^a-zA-Z0-9_-]+", "-", pathlib.Path(basename).stem).strip("-") or "image"
+              filename = f"{hashlib.sha256(url.encode()).hexdigest()[:8]}-{stem}{suffix}"
+              destination = assets / filename
+              request = urllib.request.Request(url, headers={
+                  "User-Agent": "Mozilla/5.0 (compatible; ZuurbergAssetMirror/1.0)",
+                  "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+              })
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = response.read()
+                  content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
+              if not data or not content_type.startswith("image/"):
+                  raise SystemExit(f"Source did not return an image: {url} ({content_type})")
+              destination.write_bytes(data)
+              replacements[url] = f"assets/images/zuurberg/{filename}"
+              print(f"Saved {destination} ({len(data)} bytes)")
+
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              for original, local in replacements.items():
+                  html = html.replace(original, local)
+              fallback_script = """
+          <script>
+          document.querySelectorAll('img').forEach(function (img) {
+            img.addEventListener('error', function () {
+              if (img.dataset.localFallbackApplied) return;
+              img.dataset.localFallbackApplied = '1';
+              img.src = 'assets/images/image-unavailable.svg';
+            }, { once: true });
+          });
+          </script>
+          """
+              if "data-localFallbackApplied" not in html and "</body>" in html:
+                  html = html.replace("</body>", fallback_script + "\\n</body>")
+              page.write_text(html, encoding="utf-8")
+
+          fallback = assets.parent / "image-unavailable.svg"
+          fallback.write_text("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#262a25"/><path d="M0 650 330 300 540 520 760 230 1200 650v150H0z" fill="#a18a60"/><text x="600" y="735" fill="#f4efe5" font-family="Georgia,serif" font-size="34" text-anchor="middle">Zuurberg Mountain Village</text></svg>""", encoding="utf-8")
+          print(f"Localised {len(replacements)} official image URLs across four pages.")
+          PY
+
+      - name: Commit self-hosted assets and page references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html rooms.html activities.html contact.html assets/images
+          if git diff --cached --quiet; then
+            echo "No image or page changes to commit."
+          else
+            git commit -m "Self-host Zuurberg website images"
+            git push
+          fi
