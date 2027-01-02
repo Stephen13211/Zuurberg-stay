@@ -26,11 +26,12 @@ jobs:
           import pathlib
           import re
           import urllib.request
+          import urllib.parse
 
           root = pathlib.Path(".")
           pages = [root / name for name in ("index.html", "rooms.html", "activities.html", "contact.html")]
           host_prefix = "https://zuurbergmountainvillage.co.za/"
-          image_pattern = re.compile(r'https://zuurbergmountainvillage\\.co\\.za/[^\\s\\"\\'<>)]*?\\.(?:jpe?g|png|webp|gif|svg)(?:\\?[^\\s\\"\\'<>)]*)?', re.I)
+          image_pattern = re.compile(r"https://zuurbergmountainvillage\.co\.za/[A-Za-z0-9_./%-]+\.(?:jpe?g|png|webp|gif|svg)", re.I)
           urls = set()
           for page in pages:
               if not page.exists():
@@ -46,7 +47,7 @@ jobs:
           for url in sorted(urls):
               if not url.startswith(host_prefix):
                   raise SystemExit(f"Refusing to download non-Zuurberg host: {url}")
-              basename = pathlib.PurePosixPath(urllib.request.urlparse(url).path).name
+              basename = pathlib.PurePosixPath(urllib.parse.urlparse(url).path).name
               suffix = pathlib.Path(basename).suffix.lower() or ".jpg"
               stem = re.sub(r"[^a-zA-Z0-9_-]+", "-", pathlib.Path(basename).stem).strip("-") or "image"
               filename = f"{hashlib.sha256(url.encode()).hexdigest()[:8]}-{stem}{suffix}"
